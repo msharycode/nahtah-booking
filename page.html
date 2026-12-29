@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102630">
+<meta name="robots" content="noindex, nofollow">
+<title>الحجز | نحته وأكثر</title>
+<style>/* STYLES */</style>
+</head>
+<body>
+<header class="masthead">
+  <div class="wrap masthead-inner">
+    <a class="brand" href="https://spasuit.app/o/nahtandmore"><img src="ASSET_logo" alt="" width="44" height="44"><strong>INK{نحته وأكثر}</strong></a>
+    <div class="masthead-links">
+      <a class="account-link" href="https://spasuit.app/o/nahtandmore/auth/login" target="_blank" rel="noopener">حسابي</a>
+      <a class="back-link" href="https://spasuit.app/o/nahtandmore">INK{موقع الصالون}</a>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-art" aria-hidden="true"></div>
+    <div class="hero-copy"><h1 id="hero-title">INK{احجز} <span class="hero-accent">INK{موعدك.}</span></h1><p>اختَر خدماتك والموعد اللي يناسبك.</p></div>
+  </section>
+
+  <div class="layout">
+    <div class="flow">
+      <section class="panel visit" id="visit" aria-labelledby="visit-title">
+        <div class="section-head"><h2 id="visit-title">INK{تفاصيل الزيارة}</h2></div>
+        <div id="visit-options"></div>
+        <section class="home-address" id="address" aria-labelledby="home-address-title" hidden>
+          <h3 id="home-address-title">عنوان الزيارة</h3>
+          <div class="address">
+            <label>الحي في الرياض<input id="area" maxlength="70" placeholder="اسم الحي" autocomplete="address-level3" required></label>
+            <label>رقم البيت<input id="house" maxlength="12" placeholder="رقم المبنى" inputmode="numeric" required></label>
+          </div>
+          <div class="home-map-head">
+            <strong>موقع البيت</strong>
+            <button type="button" id="locate-home" class="secondary" data-action="locate-home">استخدم موقعي</button>
+          </div>
+          <div id="home-map" aria-label="خريطة تحديد موقع البيت"></div>
+          <div class="home-map-actions">
+            <button type="button" id="set-map-center" class="secondary" data-action="set-map-center" hidden>ثبّت وسط الخريطة</button>
+            <a id="open-home-pin" target="_blank" rel="noopener" hidden>عرض في Google Maps</a>
+          </div>
+          <p id="home-location-status" class="home-location-status" role="status">اضغط على البيت في الخريطة أو استخدم موقعك.</p>
+          <details class="home-coordinate-entry">
+            <summary>إدخال الإحداثيات من Google Maps</summary>
+            <div><input id="home-coordinates" dir="ltr" autocomplete="off" aria-label="إحداثيات البيت" placeholder="24.61234, 46.64912">
+              <button type="button" class="secondary" data-action="set-coordinates">تثبيت</button></div>
+          </details>
+        </section>
+        <div class="notice" id="context-note" role="status" hidden></div>
+        <div class="quick" id="quick-services"></div>
+      </section>
+
+      <section class="promo panel" id="offers" aria-labelledby="offers-title">
+        <div class="section-head split"><div><h2 id="offers-title">INK{العروض والباقات}</h2><div id="offers-for"></div></div><div class="rail-nav" id="offer-controls"></div></div>
+        <div class="offer-rail" id="offer-rail" tabindex="0" role="region" aria-label="العروض، اسحب لعرض المزيد"></div>
+        <div id="offer-indicators" class="indicators" aria-label="التنقل بين العروض"></div>
+      </section>
+
+      <section class="panel catalog" id="items" aria-labelledby="items-title">
+        <div class="section-head split"><div><h2 id="items-title">INK{الخدمات}</h2><p id="catalog-for"></p></div></div>
+        <div class="guest-editor" id="people"></div>
+        <div class="search-row">
+          <label class="search-box"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="ابحث عن خدمة" aria-label="ابحث عن خدمة" autocomplete="off"></label>
+        </div>
+        <div class="filters" id="filters" role="group" aria-label="أقسام الخدمات"></div>
+        <div id="catalog-note" class="notice" role="status" hidden></div>
+        <p id="result-count" class="result-count" aria-live="polite"></p>
+        <div id="catalog" class="services"></div>
+        <div id="catalog-more"></div>
+      </section>
+      <section class="panel schedule" id="schedule" aria-labelledby="schedule-title">
+        <div class="section-head split"><div><h2 id="schedule-title">INK{اليوم والوقت}</h2><p id="duration"></p></div><span class="timezone">توقيت الرياض</span></div>
+        <div id="group-timing"></div>
+        <div class="calendar">
+          <div class="calendar-title">
+            <button type="button" class="month-launcher" data-action="open-calendar" aria-haspopup="dialog"><span id="month"></span><span class="month-chevron" aria-hidden="true"></span></button>
+            <div class="rail-nav"><button type="button" data-action="previous-week" aria-label="الأسبوع السابق">›</button><button type="button" data-action="next-week" aria-label="الأسبوع التالي">‹</button></div>
+          </div>
+          <div id="days" class="days" role="group" aria-label="أيام الحجز"></div>
+          <div id="periods" class="segments" role="group" aria-label="فترة الموعد"></div>
+          <div id="slots" class="slots" role="group" aria-label="الأوقات المقترحة"></div>
+          <div id="time-more"></div>
+        </div>
+      </section>
+    </div>
+
+    <aside class="panel summary" id="summary" aria-labelledby="summary-title">
+      <div class="section-head"><h2 id="summary-title">INK{حجزك}</h2><p id="summary-location"></p></div>
+      <div id="summary-items"></div>
+      <div id="summary-time" class="summary-time"></div>
+      <div id="price"></div>
+      <button class="primary main-action" type="button" data-action="advance">INK{اختَر خدماتك}</button>
+    </aside>
+  </div>
+</main>
+<div class="mobile-bar">
+  <button class="mobile-summary" type="button" data-action="open-review"><small>INK{ملخص الحجز}</small><strong id="mobile-total"></strong></button>
+  <button class="primary main-action" type="button" data-action="advance">INK{اختَر خدماتك}</button>
+</div>
+<dialog id="sheet" aria-labelledby="sheet-title">
+  <div class="sheet-head">
+    <div>
+      <div class="confirmation-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" focusable="false"><path d="m6 12 4 4 8-8" pathLength="1"/></svg></div>
+      <h2 id="sheet-title"></h2><p id="sheet-subtitle"></p>
+    </div>
+    <button class="icon-button" type="button" data-action="close-sheet" aria-label="إغلاق">×</button>
+  </div>
+  <div id="sheet-content" class="sheet-content"></div>
+  <div id="sheet-footer" class="sheet-footer"></div>
+</dialog>
+<div class="toast" id="toast" role="status"></div>
+<script>/* SCRIPT */</script>
+</body>
+</html>
